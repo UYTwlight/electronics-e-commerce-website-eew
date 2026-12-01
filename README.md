@@ -41,7 +41,7 @@ Danh sách trên mô tả phạm vi mã nguồn; xem [kết quả kiểm tra và
 - Frontend: React 18, Vite 6, Redux Toolkit, React Router, Tailwind CSS, Radix UI, Chart.js, Axios.
 - Backend: Node.js, Express 4, Mongoose, MongoDB, bcryptjs, JWT, Multer.
 - Demo: MongoDB Memory Server chạy MongoDB thật trong tiến trình riêng; không dùng API giả.
-- Kiểm tra: Node test runner, Playwright chụp ảnh trình duyệt, mẫu GitHub Actions.
+- Kiểm tra: Node test runner và Playwright chụp ảnh trình duyệt.
 
 ```text
 Trình duyệt :5173
@@ -58,8 +58,7 @@ Trình duyệt :5173
 │   └── .env.example     # Mẫu cấu hình backend
 ├── scripts/             # Setup, chạy đồng thời và chụp ảnh
 ├── tests/               # Kiểm tra tích hợp qua Vite proxy
-├── docs/                # Demo, kết quả kiểm tra, screenshots
-└── docs/ci/             # Mẫu workflow build và kiểm tra tích hợp
+└── docs/                # Demo, kết quả kiểm tra, screenshots
 ```
 
 ## Chạy nhanh demo
@@ -141,10 +140,6 @@ npm start
 Sau khi cấu hình MongoDB, mở `http://localhost:5000`. Express phục vụ `frontend/dist` và xử lý refresh các đường dẫn React Router. Đặt `MONGODB_URI`, `JWT_PRIVATE_KEY`, `FRONTEND_BASE_URL` và các biến cần thiết trong môi trường hosting; dùng Node hosting hỗ trợ tiến trình chạy lâu dài và HTTPS. Cần cài devDependencies để build Vite; có thể bỏ chúng sau bước build.
 
 Không dùng `npm run demo` làm server production. Firebase upload, Google OAuth và email cần credentials riêng; chưa được kiểm tra với dịch vụ thật. Không có tích hợp thanh toán trực tuyến đã xác minh. Trước khi dùng bán hàng thật, cần kiểm tra thêm phân quyền tài nguyên, checkout, bảo mật và dependencies theo [ghi chú kiểm tra](docs/VERIFICATION.md).
-
-## Mẫu CI
-
-File [docs/ci/github-actions.yml](docs/ci/github-actions.yml) cung cấp workflow build và integration test trên Ubuntu/Node 22. Workflow chưa được kích hoạt vì credential GitHub dùng để push không có quyền `workflow`. Để bật CI, thêm file này thành `.github/workflows/ci.yml` bằng GitHub web hoặc credential có quyền phù hợp.
 
 ## Tác giả và nguồn dự án
 

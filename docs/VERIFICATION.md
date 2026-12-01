@@ -26,7 +26,7 @@
 | `npm run screenshots` | Ảnh trang chủ, danh sách, login và quản trị; kiểm tra lỗi JavaScript trình duyệt |
 | Đăng nhập admin qua trình duyệt | Đến trang quản trị và tải danh sách sản phẩm thành công |
 
-Mẫu GitHub Actions ở docs/ci/github-actions.yml có thể kiểm tra lại build và API integration trên Ubuntu/Node 22. Workflow chưa kích hoạt: GitHub từ chối push file .github/workflows/ci.yml do OAuth credential thiếu scope workflow. Đây là kiểm tra tích hợp cho luồng chính, không bao phủ toàn bộ hệ thống.
+Các kiểm tra trên xác minh luồng tích hợp chính, không bao phủ toàn bộ hệ thống.
 
 ## Phần cần kiểm tra thêm trước production
 
