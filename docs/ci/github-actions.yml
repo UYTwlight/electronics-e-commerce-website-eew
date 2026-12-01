@@ -1,0 +1,29 @@
+name: EEW checks
+on: [push, pull_request]
+jobs:
+  build-and-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+            backend/package-lock.json
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run build
+      - name: Start demo and test API through frontend
+        shell: bash
+        run: |
+          npm run demo > /tmp/eew-demo.log 2>&1 &
+          DEMO_PID=$!
+          trap 'kill "$DEMO_PID" 2>/dev/null || true' EXIT
+          for i in {1..90}; do
+            if curl -fsS http://localhost:5173/api/health; then break; fi
+            sleep 2
+          done
+          npm test || { cat /tmp/eew-demo.log; exit 1; }

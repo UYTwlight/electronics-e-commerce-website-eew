@@ -1,0 +1,18 @@
+{
+  "name": "electronics-e-commerce-website-eew",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electronics E-commerce Website (EEW) - React, Express and MongoDB",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "demo": "node scripts/dev.mjs --demo",
+    "seed:demo": "npm --prefix backend run seed:demo",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "test": "node --test tests/integration.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright": "^1.58.0" }
+}
